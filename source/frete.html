@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c4b5eb">
+<title>Simulador de frete • Açaiano</title>
+<link rel="icon" href="/assets/folha.svg">
+<link rel="stylesheet" href="./frete.css">
+<script vite-ignore src="./config.js"></script>
+<script type="module" src="./frete.js"></script>
+</head>
+<body>
+<header><a href="./" aria-label="Açaiano"><img src="/assets/acaiano.svg" alt="Açaiano"></a><a class="home" href="./">Ver cardápio</a></header>
+<main>
+<div class="intro">
+<div><h1 aria-label="Simulador de frete">Simulador de frete</h1><p>Teste quanto o cliente paga e quanto a loja cobre.</p></div>
+<button id="reset">Restaurar exemplo</button>
+</div>
+<div class="layout">
+<section class="panel inputs">
+<h2>Monte o pedido</h2>
+<div id="items"></div>
+<h2>Cotação da entrega</h2>
+<p>Digite os valores que você consultou nos aplicativos. Selecione uma opção pelo preço e pelo prazo.</p>
+<div class="rates">
+<label><span>99 • Entrega</span><span class="entry">R$ <input id="nine" inputmode="decimal" placeholder="—" maxlength="7" aria-label="Cotação da 99 em reais"></span></label>
+<label><span>Uber Direct</span><span class="entry">R$ <input id="uber" inputmode="decimal" placeholder="—" maxlength="7" aria-label="Cotação do Uber Direct em reais"></span></label>
+</div>
+<div id="quotes"></div>
+</section>
+<div>
+<section class="panel receipt">
+<div class="kicker">Simulação • sem cobrança</div>
+<h2>Quem paga o frete?</h2>
+<div class="options" role="group" aria-label="Política de entrega">
+<button data-mode="pass" aria-pressed="true">Cliente</button>
+<button data-mode="split" aria-pressed="false">Desconto</button>
+<button data-mode="free" aria-pressed="false">Loja</button>
+</div>
+<div class="rates" id="limit" hidden>
+<label><span>Pedido mínimo</span><span class="entry">R$ <input id="minimum" inputmode="decimal" value="40,00" maxlength="7"></span></label>
+<label><span>Desconto máximo</span><span class="entry">R$ <input id="cap" inputmode="decimal" value="6,00" maxlength="7"></span></label>
+</div>
+<p id="rule"></p>
+<div id="results" aria-live="polite"></div>
+</section>
+<section class="panel margin">
+<h2>Quanto sobra para a loja?</h2>
+<label for="cost">Custo total dos itens, embalagens, taxas e impostos do pedido, sem frete</label>
+<div class="entry">R$ <input id="cost" placeholder="Opcional" inputmode="decimal" maxlength="8"></div>
+<p id="profit" aria-live="polite"></p>
+</section>
+</div></div>
+<footer>Simulação independente do carrinho. Os valores ficam nesta página. Nenhum entregador será chamado e nenhum desconto será aplicado no cardápio.</footer>
+</main></body>
+</html>

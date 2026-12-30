@@ -27,7 +27,11 @@ O diretório `dist` inclui a versão pronta. Sirva essa pasta na raiz do domíni
 
 ## Configuração
 
-- `source/public/config.js` contém o WhatsApp, o ponto de saída, os preços em centavos e a promoção de entrega.
+A cópia do GitHub vem sem o telefone e as coordenadas reais da loja. Nesse modo o cliente pode copiar ou compartilhar o pedido e confirmar o frete com a loja.
+
+Para habilitar os recursos na sua instalação, configure `whatsapp` com 55, DDD e número, apenas dígitos, e `origem` com um objeto com os campos numéricos `latitude` e `longitude` em `source/public/config.js`. Depois execute `npm run build` na pasta `source`. Se usar a cópia pronta, ajuste `dist/config.js` diretamente no ambiente de publicação. Esses valores ficam visíveis para quem acessa o site. Não inclua dados privados no repositório.
+
+- `source/public/config.js` também define os preços em centavos e a promoção de entrega.
 - `source/entrega.js` estima a distância em linha reta. A entrega é grátis até 2 km e em pedidos a partir de R$ 39,90 até 4 km. A loja confirma a taxa e o prazo pelo WhatsApp.
 - `source/montagem.js` define os adicionais e as coberturas.
 - `source/pedido.js` monta a mensagem. O cliente precisa confirmar o envio no WhatsApp.
